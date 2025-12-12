@@ -1,4 +1,4 @@
-package com.MonprojetSup.MonprojetSup.dto;
+package com.MonprojetSup.MonprojetSup.dto.Categorie;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -10,14 +10,10 @@ import lombok.*;
 @Setter
 @Getter
 @Builder
-public class CategorieDTO {
+public class CategorieDTOSansDate {
     @NotNull
     @NotBlank
     @Size(min = 3,max = 100)
     private String nomCategorie;
-//    @NonNull
-//    @NotBlank
-//    @NotNull
-    private String dateCreation;
 
 }

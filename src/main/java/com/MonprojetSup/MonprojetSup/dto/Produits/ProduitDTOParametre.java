@@ -1,4 +1,4 @@
-package com.MonprojetSup.MonprojetSup.dto;
+package com.MonprojetSup.MonprojetSup.dto.Produits;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -8,18 +8,20 @@ import lombok.*;
 
 @AllArgsConstructor
 @NoArgsConstructor
-@Setter
 @Getter
+@Setter
 @Builder
-public class ProduitDTO {
-    private Long idProduit;
+
+
+
+public class ProduitDTOParametre {
 
     @NotNull
     @NotBlank
     @Size(min = 2, max = 100)
     private String nomProduit;
 
-    @Size(min = 10,max = 500)
+    @Size(min = 10, max = 500)
     private String descriptionProduit;
 
     @NotNull
@@ -31,8 +33,6 @@ public class ProduitDTO {
 
     @NotNull
     private Integer seuilReapprovisionnement;
-
-    private Long idCategorie;
     private String nomCategorie;
+    private String dateCreation;
 }
-

@@ -4,6 +4,8 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 import lombok.*;
 
+import java.time.LocalDateTime;
+
 @Entity
 @NoArgsConstructor
 @AllArgsConstructor
@@ -23,10 +25,13 @@ public class Notifications {
     private String message;
 
     @Column(nullable = false)
+    private LocalDateTime dateNotification;
+
+    @Column(nullable = false)
     private Boolean lue = false;
 
     @ManyToOne
-    @JoinColumn(name = "idResponsableStocks")
-    private ResponsableStocks responsableStocks;
+    @JoinColumn(name = "idFournisseur")
+    private Fournisseurs fournisseurs;
 
 }

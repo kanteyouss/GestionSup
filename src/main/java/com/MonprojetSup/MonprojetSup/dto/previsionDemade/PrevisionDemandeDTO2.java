@@ -1,4 +1,4 @@
-package com.MonprojetSup.MonprojetSup.dto;
+package com.MonprojetSup.MonprojetSup.dto.previsionDemade;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -10,15 +10,11 @@ import lombok.*;
 @Setter
 @Getter
 @Builder
-public class PrevisonDemandeDTO {
-    private Long idPrevisonDemande;
-
+public class PrevisionDemandeDTO2 {
     @NotNull
     @NotBlank
-    private String produit;
-
+    private String datePrevision;
     @NotNull
     @Positive
     private Integer quantitePrevue;
 }
-

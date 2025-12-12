@@ -12,13 +12,14 @@ import java.sql.Date;
 @Getter
 @Builder
 public class HistoriqueVentesDTO {
-    private Long idHistoriqueVente;
-
     @NotNull
     @Positive
     private Integer quantiteVendue;
 
     @NotNull
     private Date dateVente;
-}
 
+    // ID du produit à lier (obligatoire pour création)
+    @NotNull
+    private Long idProduit;
+}

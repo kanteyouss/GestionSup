@@ -1,7 +1,9 @@
 package com.MonprojetSup.MonprojetSup.dto;
 
+import jakarta.persistence.Column;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 import lombok.*;
 
 @AllArgsConstructor
@@ -10,18 +12,16 @@ import lombok.*;
 @Getter
 @Builder
 public class CommandeDTO {
-    private Long idCommande;
-
     @NotNull
     @NotBlank
-    private String numeroCommande;
-
+    private Long idCommande;
+    private Long idProduit;
+    @Size(max = 2, message = "Le statut ne peut pas dépasser 50 caractères")
+    @Column(length = 2)
     private String statutCommande;
-
     private Long idFournisseur;
-    private String nomFournisseur;
-
     private Long idResponsableAchat;
-    private String nomResponsable;
-}
 
+    private int quantiteCommande;
+    private double unitaireCommande;
+}

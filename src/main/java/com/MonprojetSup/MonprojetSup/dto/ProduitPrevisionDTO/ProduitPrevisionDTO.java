@@ -1,4 +1,4 @@
-package com.MonprojetSup.MonprojetSup.dto;
+package com.MonprojetSup.MonprojetSup.dto.ProduitPrevisionDTO;
 
 import lombok.*;
 
@@ -11,9 +11,6 @@ public class ProduitPrevisionDTO {
     private Long idProduitPrevision;
 
     private Long idProduit;
-    private String nomProduit;
-
     private Long idPrevisonDemande;
-    private Integer quantitePrevue;
 }
 

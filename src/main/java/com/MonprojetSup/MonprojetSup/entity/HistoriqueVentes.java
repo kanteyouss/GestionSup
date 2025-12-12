@@ -26,4 +26,8 @@ public class HistoriqueVentes {
     @NotNull(message = "La date de vente est obligatoire")
     @Column(nullable = false)
     private Date dateVente;
+
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "idProduit")
+    private Produits produit;
 }

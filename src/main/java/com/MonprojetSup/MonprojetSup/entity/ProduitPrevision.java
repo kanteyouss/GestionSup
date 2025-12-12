@@ -26,4 +26,5 @@ public class ProduitPrevision {
     @JoinColumn(name = "idPrevisonDemande", nullable = false)
     private PrevisonDemande previsionDemande;
 
+
 }

@@ -41,7 +41,7 @@ public class Produits{
     @Column(nullable = false)
     private Integer seuilReapprovisionnement;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "idCategorie")
     private Categories categorie;
 

@@ -1,8 +1,8 @@
 package com.MonprojetSup.MonprojetSup.controller;
 
-import com.MonprojetSup.MonprojetSup.dto.CategorieDTO;
-import com.MonprojetSup.MonprojetSup.dto.CategorieDTOSansDate;
-import com.MonprojetSup.MonprojetSup.entity.Categories;
+import com.MonprojetSup.MonprojetSup.dto.Categorie.CategorieDTO;
+import com.MonprojetSup.MonprojetSup.dto.Categorie.CategorieDTOSansDate;
+import com.MonprojetSup.MonprojetSup.exception.exceptionPerso.ExceptionCategorieNonTrouve;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -24,35 +24,37 @@ public class CategorieController {
     }
 
     @GetMapping("/afficherCategorie")
-    public List<CategorieDTO> afficherCategorie(){
+    public List<CategorieDTO> obtenirToutesCategories() throws ExceptionCategorieNonTrouve {
         return categorieService.afficherCategorie();
     }
 
     @PostMapping("/afficherCategorieParPage")
-    public Page<CategorieDTO> afficherCategorieParPage(@RequestParam int page, @RequestParam int size){
+    public Page<CategorieDTO> obtenirCategoriesParPage(@RequestParam int page, @RequestParam int size) throws ExceptionCategorieNonTrouve{
         return categorieService.afficherCategorieParPage(page, size);
     }
 
     @GetMapping("/afficherCategorieParId/{NomCategorie}")
-    public List<CategorieDTO> afficherCategorieParNom(@PathVariable String NomCategorie){
+    public List<CategorieDTO> obtenirCategorieParNom(@PathVariable String NomCategorie)throws ExceptionCategorieNonTrouve{
         return categorieService.afficherCategorieParNom(NomCategorie);
     }
 
     @DeleteMapping("/supprimerCategorie/{idCategorie}")
-    public String supprimerCategorie(@PathVariable Long idCategorie) {
+    public String supprimerCategorie(@PathVariable Long idCategorie)throws ExceptionCategorieNonTrouve {
         return categorieService.supprimerCategorieParID(idCategorie);
     }
 
     @PutMapping("/modifierCategorie/{idCategorie}")
-    public CategorieDTO modifierCategorie(@PathVariable Long idCategorie, @Valid @RequestBody CategorieDTOSansDate categorieDTOSansDate) {
+    public CategorieDTO modifierCategorie(@PathVariable Long idCategorie, @Valid @RequestBody CategorieDTOSansDate categorieDTOSansDate) throws ExceptionCategorieNonTrouve{
         return categorieService.modifierCategorie(idCategorie, categorieDTOSansDate);
     }
+
     @GetMapping("/countCategories")
-    public Long countCategories() {
+    public Long compterCategories()throws ExceptionCategorieNonTrouve {
         return categorieService.countCategories();
     }
+
     @GetMapping("/trierCategorieRecent")
-    public List<CategorieDTO> trierCategorieRecent() {
+    public List<CategorieDTO> obtenirCategoriesRecentes()throws ExceptionCategorieNonTrouve {
         return categorieService.trierCategorieRecent();
     }
 }

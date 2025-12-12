@@ -4,6 +4,8 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 import lombok.*;
 
+import java.time.LocalDate;
+
 @Entity
 @AllArgsConstructor
 @NoArgsConstructor
@@ -15,22 +17,24 @@ public class Commandes {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Long idCommande;
+    private LocalDate dateCommande;
 
-    @NotNull(message = "Le numéro de commande est obligatoire")
-    @NotBlank(message = "Le numéro de commande ne peut pas être vide")
-    @Column(nullable = false, unique = true)
-    private String numeroCommande;
-
-    @Size(max = 50, message = "Le statut ne peut pas dépasser 50 caractères")
-    @Column(length = 50)
+    @Size(max = 2, message = "Le statut ne peut pas dépasser 50 caractères")
+    @Column(length = 2)
     private String statutCommande;
+
+    private int quantiteCommande;
+    private double unitaireCommande;
 
     @ManyToOne
     @JoinColumn(name = "idFournisseur")
     private Fournisseurs fournisseurs;
+    @ManyToOne
+    @JoinColumn(name = "idProduit")
+    private Produits produit;
 
     @ManyToOne
-    @JoinColumn(name = "idResponsableAchat")
+    @JoinColumn(name = "idResponsable")
     private ResponsableStocks responsableStocks;
 
 }
