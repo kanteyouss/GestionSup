@@ -3,11 +3,7 @@ package com.MonprojetSup.MonprojetSup.entity;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 import lombok.*;
-import org.springframework.dao.DataAccessException;
-
-import java.sql.Date;
 import java.time.LocalDate;
-
 @Entity
 @NoArgsConstructor
 @AllArgsConstructor

@@ -2,6 +2,8 @@ package com.MonprojetSup.MonprojetSup.security;
 
 public enum Role {
     USER,
-    ADMIN
+    ADMIN,
+    FOURNISSEUR,
+    RESPONSABLE_STOCK
 }
 

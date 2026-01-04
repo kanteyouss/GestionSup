@@ -1,19 +1,24 @@
 package com.MonprojetSup.MonprojetSup.security;
 
-import lombok.AllArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+
+import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 
 @Configuration
 @EnableWebSecurity
-@AllArgsConstructor
 public class SecurityConfig {
-    private CustomerUserDetails customerUserDetails;
+    private final CustomerUserDetails customerUserDetails;
+
+
+    public SecurityConfig(CustomerUserDetails customerUserDetails) {
+        this.customerUserDetails = customerUserDetails;
+    }
 
     @Bean
     public PasswordEncoder encoder(){
@@ -21,22 +26,36 @@ public class SecurityConfig {
     }
 
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity) throws Exception {
-        httpSecurity
-                .csrf(csrf -> csrf.disable())
+    public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity) {
+        return httpSecurity
+                .csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/categories/**").permitAll()
-                        .requestMatchers("/api/produit/**").permitAll()
-                        .requestMatchers("/api/historique-ventes/**").permitAll()
-                        .requestMatchers("/api/fournisseurs/**").permitAll()
-                        .requestMatchers("/api/prevision-demande/**").permitAll()
+                        // Routes publiques (consultation uniquement)
+                        .requestMatchers("/api/categories/**",
+                                "/api/produit/**",
+                                "/api/historique-ventes/**",
+                                "/api/prevision-demande/**").permitAll()
+
+                        // Routes d'inscription publiques (création de compte)
+                        .requestMatchers("/api/fournisseurs/register").permitAll()
+                        .requestMatchers("/api/responsable-stocks/ajouter").permitAll()
+
+                        // Routes fournisseurs - accessibles par ADMIN et FOURNISSEUR
+                        .requestMatchers("/api/fournisseurs/**").hasAnyRole("ADMIN", "FOURNISSEUR")
+
+                        // Routes responsable stock - accessibles par ADMIN et RESPONSABLE_STOCK
+                        .requestMatchers("/api/responsable-stocks/**").hasAnyRole("ADMIN", "RESPONSABLE_STOCK")
+
+                        // Routes users - accessibles par USER et ADMIN
                         .requestMatchers("/api/users/**").hasAnyRole("USER","ADMIN")
+
+                        // Toutes les autres routes nécessitent une authentification
                         .anyRequest().authenticated()
                 )
                 .userDetailsService(customerUserDetails)
-                .formLogin(form -> form.permitAll());
-
-        return httpSecurity.build();
+                .formLogin(form -> form
+                    .defaultSuccessUrl("/swagger-ui.html", true)
+                    .permitAll())
+                .build();
     }
 }
-

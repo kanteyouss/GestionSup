@@ -16,15 +16,11 @@ public class ResponsableStocks {
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Long idResponsable;
 
-    @NotNull(message = "Le nom du responsable est obligatoire")
-    @NotBlank(message = "Le nom du responsable ne peut pas être vide")
-    @Size(min = 2, max = 100, message = "Le nom doit contenir entre 2 et 100 caractères")
-    @Column(nullable = false, length = 100)
-    private String nomResponsable;
+    @OneToOne
+    @JoinColumn(name = "id_user", nullable = false, referencedColumnName = "id_user")
+    private User user;
 
-    @NotBlank(message = "L'email est obligatoire")
-    @Email(message = "L'email doit être valide")
-    @Column(nullable = false, unique = true)
-    private String emailResponsable;
+    // Autres informations spécifiques au responsable de stock peuvent être ajoutées ici
+    // Ex: departement, zone, etc.
 
 }

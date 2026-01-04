@@ -20,7 +20,6 @@ import java.util.Map;
 @RestControllerAdvice
 public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 
-    // Gestion des erreurs de validation (@Valid)
     @Override
     protected ResponseEntity<Object> handleMethodArgumentNotValid(
             MethodArgumentNotValidException ex,
@@ -62,7 +61,6 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
                 ));
     }
 
-    // Gestion des exceptions personnalisées - Catégorie
     @ExceptionHandler(ExceptionCategorieNonTrouve.class)
     public ResponseEntity<Map<String, Object>> handleCategorieNonTrouve(ExceptionCategorieNonTrouve ex) {
         return ResponseEntity
@@ -74,7 +72,7 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
                 ));
     }
 
-    // Gestion des exceptions personnalisées - Produit
+
     @ExceptionHandler(ExceptionProduitNonTrouve.class)
     public ResponseEntity<Map<String, Object>> handleProduitNonTrouve(ExceptionProduitNonTrouve ex) {
         return ResponseEntity

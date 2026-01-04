@@ -1,9 +1,14 @@
 package com.MonprojetSup.MonprojetSup.service;
 
+import com.MonprojetSup.MonprojetSup.entity.User;
 import com.MonprojetSup.MonprojetSup.exception.exceptionPerso.ExceptionResponsableStockNonTrouve;
+import com.MonprojetSup.MonprojetSup.repository.UserRepository;
+import com.MonprojetSup.MonprojetSup.security.Role;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Page;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import com.MonprojetSup.MonprojetSup.repository.ResponsableStocksRepository;
 import com.MonprojetSup.MonprojetSup.entity.ResponsableStocks;
@@ -14,25 +19,82 @@ import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class ResponsableStocksService {
     private final ResponsableStocksRepository responsableStocksRepository;
+    private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
+    private final NotificationsService notificationsService;
 
     private ResponsableStocksDTO toDTO(ResponsableStocks r) {
         if (r == null) return null;
-        return new ResponsableStocksDTO(r.getIdResponsable(), r.getNomResponsable(), r.getEmailResponsable());
+
+        ResponsableStocksDTO dto = ResponsableStocksDTO.builder()
+                .idResponsable(r.getIdResponsable())
+                .build();
+
+        // Ajouter les infos User si disponibles
+        if (r.getUser() != null) {
+            dto.setUsername(r.getUser().getUsername());
+            dto.setNom(r.getUser().getNom());
+            dto.setPrenom(r.getUser().getPrenom());
+            dto.setEmail(r.getUser().getEmail());
+        }
+
+        return dto;
     }
 
     private ResponsableStocks toEntity(ResponsableStocksDTO dto) {
         ResponsableStocks r = new ResponsableStocks();
         r.setIdResponsable(dto.getIdResponsable());
-        r.setNomResponsable(dto.getNomResponsable());
-        r.setEmailResponsable(dto.getEmailResponsable());
         return r;
     }
 
     public ResponsableStocksDTO create(ResponsableStocksDTO dto) {
-        ResponsableStocks r = toEntity(dto);
-        ResponsableStocks saved = responsableStocksRepository.save(r);
+        log.info(" Création d'un responsable de stock: {} {}", dto.getPrenom(), dto.getNom());
+
+        // Créer le compte User
+        log.info("Création du compte utilisateur: {}", dto.getUsername());
+
+        User user = User.builder()
+                .username(dto.getUsername())
+                .password(passwordEncoder.encode(dto.getPassword()))
+                .role(Role.RESPONSABLE_STOCK)
+                .nom(dto.getNom())
+                .prenom(dto.getPrenom())
+                .email(dto.getEmail())
+                .build();
+
+        user = userRepository.save(user);
+        log.info("✅ User créé avec ID: {} - {} {} ({})", user.getId(), user.getPrenom(), user.getNom(), user.getEmail());
+
+        // Créer le responsable de stock
+        ResponsableStocks responsable = ResponsableStocks.builder()
+                .user(user)
+                .build();
+
+        ResponsableStocks saved = responsableStocksRepository.save(responsable);
+        log.info("✅ Responsable de stock créé avec l'ID: {}", saved.getIdResponsable());
+
+        // Envoyer email de bienvenue
+        try {
+            notificationsService.envoyerEmailSimple(
+                user.getId(),
+                "Bienvenue sur MonprojetSup !",
+                String.format(
+                    "Nous sommes ravis de vous accueillir en tant que Responsable de Stock.\n\n" +
+                    "Votre compte a été créé avec succès.\n" +
+                    "Nom d'utilisateur : %s\n" +
+                    "Rôle : RESPONSABLE_STOCK\n\n" +
+                    "Vous pouvez maintenant vous connecter et commencer à gérer les stocks.",
+                    user.getUsername()
+                )
+            );
+            log.info(" Email de bienvenue envoyé à: {}", user.getEmail());
+        } catch (Exception e) {
+            log.error("❌ Erreur lors de l'envoi de l'email de bienvenue: {}", e.getMessage());
+        }
+
         return toDTO(saved);
     }
 
@@ -59,8 +121,16 @@ public class ResponsableStocksService {
         }
         
         ResponsableStocks r = responsableOptional.get();
-        r.setNomResponsable(dto.getNomResponsable());
-        r.setEmailResponsable(dto.getEmailResponsable());
+
+        // Mettre à jour les infos User si disponibles
+        if (r.getUser() != null) {
+            User user = r.getUser();
+            if (dto.getNom() != null) user.setNom(dto.getNom());
+            if (dto.getPrenom() != null) user.setPrenom(dto.getPrenom());
+            if (dto.getEmail() != null) user.setEmail(dto.getEmail());
+            userRepository.save(user);
+        }
+
         ResponsableStocks saved = responsableStocksRepository.save(r);
         return toDTO(saved);
     }

@@ -16,6 +16,13 @@ import java.sql.Date;
 public class FournisseurDTO {
     private Long idFournisseur;
 
+    // Informations User (si lié à un compte)
+    private String nom;
+    private String prenom;
+    private String email;
+    private String username;
+
+    // Informations Fournisseur
     @NotNull
     @NotBlank
     @Size(min = 2, max = 100)
@@ -30,8 +37,5 @@ public class FournisseurDTO {
     private Date dateLivraison;
 
     private String statutFournisseur;
-
-    @Email
-    private String emailFournisseur;
 }
 

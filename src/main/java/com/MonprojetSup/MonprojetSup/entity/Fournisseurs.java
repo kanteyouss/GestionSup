@@ -18,6 +18,10 @@ public class Fournisseurs {
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Long idFournisseur;
 
+    @OneToOne
+    @JoinColumn(name = "id_user", referencedColumnName = "id_user")
+    private User user;
+
     @NotNull(message = "Le nom du fournisseur est obligatoire")
     @NotBlank(message = "Le nom du fournisseur ne peut pas être vide")
     @Size(min = 2, max = 100, message = "Le nom doit contenir entre 2 et 100 caractères")
@@ -37,8 +41,4 @@ public class Fournisseurs {
     @Size(max = 50, message = "Le statut ne peut pas dépasser 50 caractères")
     @Column(length = 50)
     private String statutFournisseur;
-
-    @Email(message = "L'email doit être valide")
-    @Column(unique = true)
-    private String emailFournisseur;
 }

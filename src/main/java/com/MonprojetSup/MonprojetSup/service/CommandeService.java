@@ -1,6 +1,7 @@
 package com.MonprojetSup.MonprojetSup.service;
 
 import com.MonprojetSup.MonprojetSup.dto.CommandeDTO2;
+import com.MonprojetSup.MonprojetSup.entity.User;
 import com.MonprojetSup.MonprojetSup.exception.exceptionPerso.ExceptionCommandeNonTrouve;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -32,10 +33,26 @@ public class CommandeService {
     }
     private CommandeDTO2 toDTORetour(Commandes c) {
         if (c == null) return null;
+
+        String emailFournisseur = null;
+        String nomResponsable = null;
+
+        // Récupérer email du fournisseur depuis User
+        if (c.getFournisseurs() != null && c.getFournisseurs().getUser() != null) {
+            emailFournisseur = c.getFournisseurs().getUser().getEmail();
+        }
+
+        // Récupérer nom complet du responsable depuis User
+        if (c.getResponsableStocks() != null && c.getResponsableStocks().getUser() != null) {
+            User user = c.getResponsableStocks().getUser();
+            nomResponsable = user.getPrenom() + " " + user.getNom();
+        }
+
         return new CommandeDTO2(
                 c.getProduit().getNomProduit(),
                 c.getFournisseurs().getNomFournisseur(),
-                c.getResponsableStocks().getNomResponsable(),
+                emailFournisseur,
+                nomResponsable,
                 c.getQuantiteCommande(),
                 c.getUnitaireCommande()
         );

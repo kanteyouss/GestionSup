@@ -1,8 +1,11 @@
 package com.MonprojetSup.MonprojetSup.controller;
 
 import com.MonprojetSup.MonprojetSup.dto.FournisseurDTO;
+import com.MonprojetSup.MonprojetSup.dto.FournisseurDTO2;
 import com.MonprojetSup.MonprojetSup.exception.exceptionPerso.ExceptionFournisseurNonTrouve;
 import com.MonprojetSup.MonprojetSup.service.FournisseursService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
@@ -12,12 +15,17 @@ import java.util.List;
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/api/fournisseurs")
+@Tag(name = "Fournisseurs", description = "Gestion des fournisseurs")
 public class FournisseursController {
     private final FournisseursService fournisseurService;
 
+
+
     @PostMapping("/ajouter")
-    public FournisseurDTO ajouterFournisseur(@Valid @RequestBody FournisseurDTO dto) {
-        return fournisseurService.create(dto);
+    @Operation(summary = "Créer un fournisseur avec compte utilisateur",
+               description = "Crée un fournisseur et optionnellement un compte utilisateur si username/password sont fournis")
+    public FournisseurDTO enregistrerFournisseurAvecAuth(@Valid @RequestBody FournisseurDTO2 dto) {
+        return fournisseurService.ajouterFournisseur(dto);
     }
 
     @GetMapping("/all")
